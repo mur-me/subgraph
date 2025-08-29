@@ -1,10 +1,10 @@
-type AerodromeFactory @entity {
+type AerodromeFactory @entity(immutable: false) {
   id: ID!
   poolCount: Int!
   txCount: BigInt!
 }
 
-type Token @entity {
+type Token @entity(immutable: false) {
   id: ID!
   symbol: String!
   name: String!
@@ -24,7 +24,7 @@ type Token @entity {
   poolQuote: [Pool!]! @derivedFrom(field: "token1")
 }
 
-type Pool @entity {
+type Pool @entity(immutable: false) {
   id: ID!
   token0: Token!
   token1: Token!
@@ -63,7 +63,7 @@ type Pool @entity {
   swaps: [Swap!]! @derivedFrom(field: "pool")
 }
 
-type Transaction @entity {
+type Transaction @entity(immutable: false) {
   id: ID!
   blockNumber: BigInt!
   timestamp: BigInt!
@@ -72,7 +72,7 @@ type Transaction @entity {
   swaps: [Swap!]!
 }
 
-type Mint @entity {
+type Mint @entity(immutable: false) {
   id: ID!
   transaction: Transaction!
   timestamp: BigInt!
@@ -84,7 +84,7 @@ type Mint @entity {
   logIndex: BigInt
 }
 
-type Burn @entity {
+type Burn @entity(immutable: false) {
   id: ID!
   transaction: Transaction!
   timestamp: BigInt!
@@ -96,7 +96,7 @@ type Burn @entity {
   logIndex: BigInt
 }
 
-type Swap @entity {
+type Swap @entity(immutable: false) {
   id: ID!
   transaction: Transaction!
   timestamp: BigInt!
@@ -111,7 +111,7 @@ type Swap @entity {
   logIndex: BigInt
 }
 
-type AerodromeDayData @entity {
+type AerodromeDayData @entity(immutable: false) {
   id: ID!
   date: Int!
   dailyVolumeToken0: BigDecimal!
@@ -119,7 +119,7 @@ type AerodromeDayData @entity {
   txCount: BigInt!
 }
 
-type PoolHourData @entity {
+type PoolHourData @entity(immutable: false) {
   id: ID!
   hourStartUnix: Int!
   pool: Pool!
@@ -131,7 +131,7 @@ type PoolHourData @entity {
   hourlyTxns: BigInt!
 }
 
-type PoolDayData @entity {
+type PoolDayData @entity(immutable: false) {
   id: ID!
   date: Int!
   poolAddress: Bytes!
@@ -145,7 +145,7 @@ type PoolDayData @entity {
   dailyTxns: BigInt!
 }
 
-type TokenDayData @entity {
+type TokenDayData @entity(immutable: false) {
   id: ID!
   date: Int!
   token: Token!
