@@ -1,3 +1,6 @@
+# ignore .DS_Store on all levels
+**/.DS_Store
+
 # Graph CLI generated artifacts
 build/
 generated/
